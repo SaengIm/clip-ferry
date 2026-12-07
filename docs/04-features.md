@@ -555,7 +555,7 @@ CLI 명령 예시는 `cf` = `cargo run -q -p clip-ferry-cli --` 의 줄임이다
   - 네트워크 보안 그룹은 22·80·443·8443만 연다. SSH(22)는 어디서든 받되 키로만 들어간다(비밀번호 로그인 끔, VM에 Tailscale은 쓰지 않는다). MariaDB 포트는 어디에도 열지 않는다
   - Azure 무료 DNS 이름 `<이름>.japaneast.cloudapp.azure.com`(고정 공인 IP)
   - `deploy/compose.cloud.yml`(새 파일): Caddy가 TLS를 종단(Let's Encrypt 자동 갱신). 주소는 Pi와 같은 모양으로 둔다: 릴레이 `wss://<이름>`(443), 계정 서버 `https://<이름>:8443`. Caddy는 계정 서버의 `/internal/*`을 밖에 열지 않는다(릴레이는 Docker 네트워크로 직접 닿는다). 릴레이는 `CF_TRUST_PROXY=true`로 Caddy의 `X-Forwarded-For`를 쓰고 포트를 호스트에 열지 않는다. 접속 토큰 확인은 처음부터 켠다(F33)
-  - 이미지: GitHub Actions가 릴레이·계정 서버 이미지를 빌드해 GHCR(`ghcr.io/toddla23/clip-ferry-relay`·`-account`)에 올린다(main 푸시·`v*` 태그, VM의 CPU에 맞춰 amd64, 필요하면 arm64도). VM은 받기만 한다(`docker compose pull`)
+  - 이미지: GitHub Actions가 릴레이·계정 서버 이미지를 빌드해 GHCR(`ghcr.io/saengim/clip-ferry-relay`·`-account`)에 올린다(main 푸시·`v*` 태그, VM의 CPU에 맞춰 amd64, 필요하면 arm64도). VM은 받기만 한다(`docker compose pull`)
   - DB 이전: Pi MariaDB 덤프 → VM 복원, 접속 토큰 서명 키도 옮긴다(계정 ID가 유지되어 F37 계정 채널이 그대로다)
   - 백업: VM에서 매일 `mariadb-dump` → gzip → 14일 보관, 집의 Pi가 SSH(`scp`, 백업 전용 키)로 매일 가져간다(서버 밖 사본). 복원 절차를 문서에 두고 한 번 실제로 복원해 본다
   - 구글 콘솔: 웹 클라이언트의 승인된 JavaScript 원본에 `https://<이름>:8443`(운영자 페이지). 동의 화면은 "테스트" 그대로

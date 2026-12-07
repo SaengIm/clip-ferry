@@ -11,7 +11,7 @@ Tailscale 구간은 WireGuard로 암호화되므로 평문 `ws://`여도 구간�
 1. Pi에서 코드를 받는다.
 
    ```bash
-   git clone https://github.com/toddla23/clip-ferry.git
+   git clone https://github.com/SaengIm/clip-ferry.git
    cd clip-ferry
    git checkout f14-relay-deploy   # main에 머지된 뒤에는 필요 없음
    ```
@@ -217,7 +217,7 @@ docker compose -f deploy/compose.yml logs --tail 5 relay    # access tokens requ
 공개 서버 한 대에 릴레이·계정 서버·MariaDB를 `compose.cloud.yml`로 올린다. Pi와 다른 점:
 
 - 앞단 TLS는 `tailscale serve` 대신 **Caddy**(`deploy/Caddyfile`, Let's Encrypt 자동). 릴레이 `wss://<이름>`(443), 계정 서버 `https://<이름>:8443`. 계정 서버의 `/internal/*`은 밖에 열지 않는다. 접속 기록은 남기지 않는다.
-- 이미지는 서버에서 빌드하지 않고 GitHub Actions(`.github/workflows/images.yml`)가 GHCR에 올린 것을 받는다(`ghcr.io/toddla23/clip-ferry-relay`·`-account`, 태그는 `CF_IMAGE_TAG`).
+- 이미지는 서버에서 빌드하지 않고 GitHub Actions(`.github/workflows/images.yml`)가 GHCR에 올린 것을 받는다(`ghcr.io/saengim/clip-ferry-relay`·`-account`, 태그는 `CF_IMAGE_TAG`).
 - 설정은 `deploy/.env.cloud`(예시 `deploy/env.cloud.example`, git에 넣지 않는다). 개발용 로그인·시험 페이지는 켜지 않는다.
 - 백업: 서버의 `deploy/backup.sh`가 매일 덤프(14일), Pi가 `deploy/pull-backup.sh`로 가져간다(백업 전용 키는 `backup-send.sh`만 실행).
 

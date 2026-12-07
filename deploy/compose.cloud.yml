@@ -33,7 +33,7 @@ services:
 
   relay:
     <<: *hardening
-    image: "ghcr.io/toddla23/clip-ferry-relay:${CF_IMAGE_TAG:-main}"
+    image: "ghcr.io/saengim/clip-ferry-relay:${CF_IMAGE_TAG:-main}"
     environment:
       CF_RELAY_TRUST_PROXY: "true"
       CF_RELAY_ACCOUNT_URL: "http://account:8788"
@@ -42,7 +42,7 @@ services:
 
   account:
     <<: *hardening
-    image: "ghcr.io/toddla23/clip-ferry-account:${CF_IMAGE_TAG:-main}"
+    image: "ghcr.io/saengim/clip-ferry-account:${CF_IMAGE_TAG:-main}"
     depends_on:
       mariadb:
         condition: service_healthy

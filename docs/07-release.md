@@ -16,7 +16,7 @@ iOS는 아직 배포 파일이 없다(M4 진행 중, App Store·TestFlight는 Ap
 
 ## 1. 다운로드와 설치 (쓰는 사람)
 
-다운로드 주소: **https://github.com/toddla23/clip-ferry/releases/latest**
+다운로드 주소: **https://github.com/SaengIm/clip-ferry/releases/latest**
 
 페이지 아래 **Assets**를 펼쳐 기기에 맞는 파일을 받는다.
 
